@@ -11,7 +11,7 @@ GO
 SET DATEFORMAT DMY;
 GO
 CREATE TABLE Categoria (
-  idCategoria INT PRIMARY KEY,
+  idCategoria INT PRIMARY KEY AUTO_INCREMENT,
   nombreCategoria VARCHAR(100) NOT NULL,
   descripcion VARCHAR(255)
 );
@@ -19,7 +19,7 @@ CREATE TABLE Categoria (
 GO
 
 CREATE TABLE Producto (
-  idProducto INT PRIMARY KEY,
+  idProducto INT PRIMARY KEY AUTO_INCREMENT,
   nombre VARCHAR(100) NOT NULL,
   descripcion VARCHAR(255) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
