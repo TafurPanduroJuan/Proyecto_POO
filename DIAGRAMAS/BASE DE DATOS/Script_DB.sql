@@ -11,7 +11,7 @@ GO
 SET DATEFORMAT DMY;
 GO
 CREATE TABLE Categoria (
-  idCategoria INT PRIMARY KEY AUTO_INCREMENT,
+  idCategoria INT PRIMARY KEY IDENTITY (1,1),
   nombreCategoria VARCHAR(100) NOT NULL,
   descripcion VARCHAR(255)
 );
@@ -19,7 +19,7 @@ CREATE TABLE Categoria (
 GO
 
 CREATE TABLE Producto (
-  idProducto INT PRIMARY KEY AUTO_INCREMENT,
+  idProducto INT PRIMARY KEY IDENTITY (1,1),
   nombre VARCHAR(100) NOT NULL,
   descripcion VARCHAR(255) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
@@ -30,7 +30,7 @@ CREATE TABLE Producto (
 );
 GO
 CREATE TABLE Alerta (
-  idAlerta INT PRIMARY KEY,
+  idAlerta INT PRIMARY KEY IDENTITY (1,1),
   tipoAlerta VARCHAR(50) NOT NULL,
   fechaAlerta DATETIME NOT NULL,
   estado VARCHAR(25) NOT NULL
@@ -47,7 +47,7 @@ CREATE TABLE Usuario (
 );
 GO
 CREATE TABLE MovimientoInventario (
-  idMovimiento INT PRIMARY KEY,
+  idMovimiento INT PRIMARY KEY IDENTITY (1,1),
   tipoMovimiento VARCHAR(25) NOT NULL,
   cantidad INT NOT NULL,
   fechaMovimiento DATETIME NOT NULL,
