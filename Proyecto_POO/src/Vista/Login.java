@@ -4,7 +4,9 @@
  */
 package Vista;
 
+import Controlador.CCuentas;
 import javax.swing.JOptionPane;
+
 
 /**
  *
@@ -136,24 +138,19 @@ public class Login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+//EN DESARROLLO
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        
         String usuario = jTextField1.getText();
         String contra = jPasswordField1.getText();
-        if (usuario.isEmpty() || contra.isEmpty()){
+        if (usuario.isEmpty()||contra.isEmpty()){
             JOptionPane.showMessageDialog(null, "Datos incompletos");
-        } else {
-            if (usuario.equals("usuario") && contra.equals("12345")){
-                JOptionPane.showMessageDialog(null, "Bienvenido");
-                menuPrincipal menu = new menuPrincipal();
-                menu.setVisible(true);
-                this.dispose();
-            } else{
-                JOptionPane.showMessageDialog(null, "Usuario / Contraseña incorrrectos");
-            }
-                
+        }else{
+            CCuentas cuenta = new CCuentas();
+            cuenta.validarCuentas(usuario, contra);
+        }
         
-    }
+        
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -203,7 +200,7 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField jTextField1;
+    public javax.swing.JPasswordField jPasswordField1;
+    public javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }

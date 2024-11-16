@@ -1,0 +1,64 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package Controlador;
+import Vista.menuPrincipal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+import java.sql.ResultSet;
+/**
+ *
+ * @author Enrrique
+ */
+public class CCuentas {
+    public void validarCuentas(String usuario, String contra){
+        CConexion con = new CConexion();
+        Connection connec = con.crearConexion();
+        PreparedStatement st = null;
+        ResultSet res = null;
+        
+        String consulta = "SELECT * FROM Usuario WHERE nombre = ? AND contrasena = ?";
+        try{
+            if (connec == null) {
+                JOptionPane.showMessageDialog(null, "No se pudo establecer la conexión");
+                return; 
+            }
+
+            st = connec.prepareStatement(consulta);
+            
+            
+            st.setString(1, usuario);  // Primer parámetro (nombre)
+            st.setString(2, contra);    // Segundo parámetro (contraseña)
+
+          
+            res = st.executeQuery();
+            
+            if(res.next()){
+                JOptionPane.showMessageDialog(null, "Bienvenido, "+usuario);
+                menuPrincipal menu = new menuPrincipal();
+                menu.setVisible(true);
+            }else{
+                JOptionPane.showMessageDialog(null, "Usuario / Contraseña incrorrectos");
+                
+            }
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(null, "Error al validar" + e.getMessage());
+            
+        } finally{
+            try{
+                if (res != null) res.close();
+                if (st != null) st.close();
+                if (connec != null) connec.close();
+            } catch(SQLException e){
+                e.printStackTrace();
+            }
+
+        }
+
+        
+
+    }
+}
