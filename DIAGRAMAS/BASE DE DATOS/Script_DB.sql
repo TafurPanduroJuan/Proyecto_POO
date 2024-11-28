@@ -1,10 +1,5 @@
-USE MASTER;
-GO
-IF DB_ID('proyecto') IS NOT NULL
-	DROP DATABASE proyecto;
-GO
-CREATE DATABASE proyecto;
 
+CREATE DATABASE proyecto;
 GO
 USE proyecto;
 GO
@@ -19,7 +14,7 @@ CREATE TABLE Categoria (
 GO
 
 CREATE TABLE Producto (
-  idProducto INT PRIMARY KEY IDENTITY (1,1),
+  idProducto VARCHAR(20) PRIMARY KEY,
   nombre VARCHAR(100) NOT NULL,
   descripcion VARCHAR(255) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
@@ -66,36 +61,36 @@ INSERT INTO Categoria (nombreCategoria, descripcion) VALUES
 ('Juguetes', 'Juguetes y juegos para niños de todas las edades'),
 ('Deportes', 'Equipamiento y accesorios deportivos');
 GO
-INSERT INTO Producto (nombre, descripcion, precio, stockActual, stockMinimo, idCategoria) VALUES
+INSERT INTO Producto (idProducto, nombre, descripcion, precio, stockActual, stockMinimo, idCategoria) VALUES
 --CATEGORIA 1
-('Smartphone', 'Teléfono inteligente de última generación', 699.99, 50, 10, 1),
-('Televisor 4K', 'Televisor UHD con tecnología HDR', 1299.50, 30, 5, 1),
-('Auriculares Bluetooth', 'Auriculares inalámbricos con cancelación de ruido', 150.00, 100, 20, 1),
-('Laptop Gaming', 'Laptop de alto rendimiento para juegos', 1599.99, 15, 3, 1),
+('E1','Smartphone', 'Teléfono inteligente de última generación', 699.99, 50, 10, 1),
+('E2','Televisor 4K', 'Televisor UHD con tecnología HDR', 1299.50, 30, 5, 1),
+('E3','Auriculares Bluetooth', 'Auriculares inalámbricos con cancelación de ruido', 150.00, 100, 20, 1),
+('E4','Laptop Gaming', 'Laptop de alto rendimiento para juegos', 1599.99, 15, 3, 1),
 
 -- CATEGORIA 2
-('Aspiradora', 'Aspiradora sin bolsa de alta potencia', 120.75, 40, 8, 2),
-('Lámpara LED', 'Lámpara de escritorio con luz regulable', 25.99, 200, 15, 2),
-('Cafetera', 'Cafetera automática con múltiples funciones', 80.50, 60, 10, 2),
-('Batidora', 'Batidora multifuncional de alta velocidad', 45.00, 80, 12, 2),
+('H1','Aspiradora', 'Aspiradora sin bolsa de alta potencia', 120.75, 40, 8, 2),
+('H2','Lámpara LED', 'Lámpara de escritorio con luz regulable', 25.99, 200, 15, 2),
+('H3','Cafetera', 'Cafetera automática con múltiples funciones', 80.50, 60, 10, 2),
+('H4','Batidora', 'Batidora multifuncional de alta velocidad', 45.00, 80, 12, 2),
 
 -- CATEGORIA 3
-('Camisa de algodón', 'Camisa de manga larga 100% algodón', 20.00, 150, 30, 3),
-('Pantalón de mezclilla', 'Pantalón de mezclilla clásico', 35.50, 120, 20, 3),
-('Chaqueta impermeable', 'Chaqueta resistente al agua para exteriores', 75.00, 70, 10, 3),
-('Bufanda de lana', 'Bufanda de lana suave y cálida', 15.00, 90, 10, 3),
+('R1','Camisa de algodón', 'Camisa de manga larga 100% algodón', 20.00, 150, 30, 3),
+('R2','Pantalón de mezclilla', 'Pantalón de mezclilla clásico', 35.50, 120, 20, 3),
+('R3','Chaqueta impermeable', 'Chaqueta resistente al agua para exteriores', 75.00, 70, 10, 3),
+('R4','Bufanda de lana', 'Bufanda de lana suave y cálida', 15.00, 90, 10, 3),
 
 -- CATEGORIA 4
-('Lego Classic', 'Set de construcción con piezas de colores', 30.00, 80, 15, 4),
-('Muñeca articulada', 'Muñeca con accesorios y articulaciones', 20.99, 100, 20, 4),
-('Puzzle 1000 piezas', 'Rompecabezas de 1000 piezas', 12.50, 150, 25, 4),
-('Coche a control remoto', 'Coche de juguete con control remoto', 45.99, 60, 10, 4),
+('J1','Lego Classic', 'Set de construcción con piezas de colores', 30.00, 80, 15, 4),
+('J2','Muñeca articulada', 'Muñeca con accesorios y articulaciones', 20.99, 100, 20, 4),
+('J3','Puzzle 1000 piezas', 'Rompecabezas de 1000 piezas', 12.50, 150, 25, 4),
+('J4','Coche a control remoto', 'Coche de juguete con control remoto', 45.99, 60, 10, 4),
 
 -- CATEGORIA 5
-('Balón de fútbol', 'Balón de fútbol tamaño oficial', 18.75, 200, 30, 5),
-('Raqueta de tenis', 'Raqueta de tenis de fibra de carbono', 85.00, 50, 10, 5),
-('Bicicleta de montaña', 'Bicicleta resistente para terrenos difíciles', 350.00, 20, 5, 5),
-('Mancuernas ajustables', 'Par de mancuernas con peso regulable', 60.00, 70, 10, 5);
+('D1','Balón de fútbol', 'Balón de fútbol tamaño oficial', 18.75, 200, 30, 5),
+('D2','Raqueta de tenis', 'Raqueta de tenis de fibra de carbono', 85.00, 50, 10, 5),
+('D3','Bicicleta de montaña', 'Bicicleta resistente para terrenos difíciles', 350.00, 20, 5, 5),
+('D4','Mancuernas ajustables', 'Par de mancuernas con peso regulable', 60.00, 70, 10, 5);
 
 GO
 
