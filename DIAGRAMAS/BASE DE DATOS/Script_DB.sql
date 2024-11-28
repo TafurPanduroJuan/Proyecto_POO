@@ -19,7 +19,6 @@ CREATE TABLE Producto (
   descripcion VARCHAR(255) NOT NULL,
   precio DECIMAL(10,2) NOT NULL,
   stockActual INT NOT NULL,
-  stockMinimo INT NOT NULL,
   idCategoria INT NOT NULL,
   FOREIGN KEY (idCategoria) REFERENCES Categoria(idCategoria)
 );
@@ -46,7 +45,7 @@ CREATE TABLE MovimientoInventario (
   tipoMovimiento VARCHAR(25) NOT NULL,
   cantidad INT NOT NULL,
   fechaMovimiento DATETIME NOT NULL,
-  idProducto INT NOT NULL,
+  idProducto VARCHAR(20) NOT NULL,
   idUsuario INT NOT NULL,
   idAlerta INT,
   FOREIGN KEY (idProducto) REFERENCES Producto(idProducto),
