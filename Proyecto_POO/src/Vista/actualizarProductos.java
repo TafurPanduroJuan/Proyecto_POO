@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vista;
-
+import Controlador.CConexion;
+import java.sql.*;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Enrrique
@@ -15,6 +17,7 @@ public class actualizarProductos extends javax.swing.JFrame {
      */
     public actualizarProductos() {
         initComponents();
+        llenarCombo();
     }
 
     /**
@@ -57,6 +60,11 @@ public class actualizarProductos extends javax.swing.JFrame {
         jLabel2.setText("Producto:");
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox1ActionPerformed(evt);
+            }
+        });
 
         jButton1.setBackground(new java.awt.Color(153, 255, 0));
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -81,6 +89,11 @@ public class actualizarProductos extends javax.swing.JFrame {
         jButton2.setBackground(new java.awt.Color(153, 255, 0));
         jButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton2.setText("Buscar");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
@@ -195,12 +208,65 @@ public class actualizarProductos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void llenarCombo (){
+        CConexion conex = new CConexion();
+        Connection conn = conex.crearConexion();
+        String sql = "SELECT nombre FROM Producto";
+        
+        try{
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            jComboBox1.removeAllItems();
+            
+            while(rs.next()){
+                jComboBox1.addItem(rs.getString("nombre"));
+            }
+            rs.close();
+            ps.close();
+            conn.close();
+        } catch (Exception e){
+        JOptionPane.showMessageDialog(this, "Error al listar productos");
+    }
+    }
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
         menuPrincipal menu = new menuPrincipal();
         menu.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        String productoSeleccionado = (String) jComboBox1.getSelectedItem();
+        
+        try{
+            CConexion conex = new CConexion();
+            Connection cc = conex.crearConexion();
+            
+            String sql = "SELECT idProducto, nombre FROM Producto WHERE nombre = ?";
+            PreparedStatement ps = cc.prepareStatement(sql);
+            ps.setString(1, productoSeleccionado);
+            
+            ResultSet rs = ps.executeQuery();
+            
+            if(rs.next()){
+                String idProducto = rs.getString("idProducto");
+                String nProducto = rs.getString("nombre");
+                
+                jLabel7.setText(idProducto);
+                jLabel8.setText(nProducto);
+            } else{
+                JOptionPane.showMessageDialog(this, "Producto no encontrado");
+            }
+        }catch (Exception e){
+            JOptionPane.showMessageDialog(this, "Error al buscar producto: " + e.getMessage());
+            
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments

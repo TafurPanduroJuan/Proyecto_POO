@@ -220,7 +220,7 @@ public class gestionProductos extends javax.swing.JFrame {
             
             CConexion conec = new CConexion();
             Connection CC = conec.crearConexion();
-            String sql = "Insert into Producto(id, nombre, descripcion, precio, cantidad, categoria) values (?,?,?,?,?,?)";
+            String sql = "Insert into Producto(idProducto, nombre, descripcion, precio, stockActual, idcategoria) values (?,?,?,?,?,?)";
             PreparedStatement sc = CC.prepareStatement(sql);
             sc.setString(1, id);
             sc.setString(2, nombre);

@@ -4,12 +4,9 @@
  */
 package Controlador;
 
-import Vista.Login;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import javax.swing.JOptionPane;
 
 /**
@@ -32,15 +29,7 @@ public class CConexion {
 
         } catch (SQLException e) {
             System.out.println("Error de conexión: " + e.getMessage());
-        } /*finally {
-            // Cerrar los recursos
-            try {
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException ex) {
-                System.out.println("Error al cerrar los recursos: " + ex.getMessage());
-            }*/
+        } 
         return connection;
     }
 }      
