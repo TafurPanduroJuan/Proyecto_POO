@@ -13,7 +13,7 @@ CREATE TABLE Categoria (
 
 GO
 CREATE TABLE Proveedor(
-  idProveedor int PRIMARY KEY IDENTITY (1,1),
+  idProveedor int PRIMARY KEY,
   nombreProvee VARCHAR(100) NOT NULL,
   contactoProvee int NOT NULL,
   emailProvee VARCHAR(100) NOT NULL,
@@ -77,11 +77,11 @@ INSERT INTO Categoria (nombreCategoria, descripcion) VALUES
 ('Juguetes', 'Juguetes y juegos para niños de todas las edades'),
 ('Deportes', 'Equipamiento y accesorios deportivos');
 GO
-INSERT INTO Proveedor (nombreProvee, contactoProvee, emailProvee, direccionProvee) VALUES
-('Proveedor 1', 987654321, 'proveedor1@mail.com', 'Av. Principal 123'),
-('Proveedor 2', 912345678, 'proveedor2@mail.com', 'Calle Secundaria 456'),
-('Proveedor 3', 956789123, 'proveedor3@mail.com', 'Av. Industrial 789'),
-('Proveedor 4', 943210987, 'proveedor4@mail.com', 'Jr. Comercio 321');
+INSERT INTO Proveedor (idProveedor, nombreProvee, contactoProvee, emailProvee, direccionProvee) VALUES
+(1,'Proveedor 1', 987654321, 'proveedor1@mail.com', 'Av. Principal 123'),
+(2,'Proveedor 2', 912345678, 'proveedor2@mail.com', 'Calle Secundaria 456'),
+(3,'Proveedor 3', 956789123, 'proveedor3@mail.com', 'Av. Industrial 789'),
+(4,'Proveedor 4', 943210987, 'proveedor4@mail.com', 'Jr. Comercio 321');
 GO
 
 GO
