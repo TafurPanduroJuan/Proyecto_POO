@@ -27,7 +27,6 @@ CREATE TABLE Producto (
   precio DECIMAL(10,2) NOT NULL,
   stockActual INT NOT NULL,
   idCategoria INT NOT NULL,
-  idProveedor INT NOT NULL,
   FOREIGN KEY (idCategoria) REFERENCES Categoria(idCategoria)
 );
 GO
