@@ -69,6 +69,11 @@ public class actualizarProductos extends javax.swing.JFrame {
         jButton1.setBackground(new java.awt.Color(153, 255, 0));
         jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton1.setText("Guardar");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
@@ -267,6 +272,36 @@ public class actualizarProductos extends javax.swing.JFrame {
             
         }
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        String idProd = jLabel7.getText();
+        String nombre = jTextField1.getText();
+        double precio = Double.parseDouble(jTextField2.getText());
+        int cantidad = (Integer) jSpinner1.getValue();
+        
+            try {
+            
+            CConexion conec = new CConexion();
+            Connection CC = conec.crearConexion();
+            String sql = "UPDATE Producto SET nombre = ?, precio=?, stockActual = ? WHERE idProducto = ?";
+            PreparedStatement sc = CC.prepareStatement(sql);
+            sc.setString(1, nombre);
+            sc.setDouble(2, precio);
+            sc.setInt(3, cantidad);
+            sc.setString(4, idProd);
+
+            int rowsInserted = sc.executeUpdate();
+            if (rowsInserted > 0) {
+                JOptionPane.showMessageDialog(null, "El producto ha sido actualizado");
+            }
+            sc.close();
+            CC.close();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Se ha producido un error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
