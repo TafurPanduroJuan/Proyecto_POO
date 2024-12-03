@@ -17,7 +17,7 @@ CREATE TABLE Proveedor(
   nombreProvee VARCHAR(100) NOT NULL,
   contactoProvee int NOT NULL,
   emailProvee VARCHAR(100) NOT NULL,
-  direccionProvee VARHCAR(100) NOT NULL,
+  direccionProvee VARChAR(100) NOT NULL,
 );
 GO
 CREATE TABLE Producto (
@@ -28,7 +28,7 @@ CREATE TABLE Producto (
   stockActual INT NOT NULL,
   idCategoria INT NOT NULL,
   idProveedor INT NOT NULL,
-  FOREIGN KEY (idProveedor) REFERENCES Proveedor(idProveedor)
+  FOREIGN KEY (idProveedor) REFERENCES Proveedor(idProveedor),
   FOREIGN KEY (idCategoria) REFERENCES Categoria(idCategoria)
 );
 GO
