@@ -28,7 +28,7 @@ CREATE TABLE Producto (
   stockActual INT NOT NULL,
   idCategoria INT NOT NULL,
   idProveedor INT NOT NULL,
-  FOREIGN KEY (idProveedor) REFERENCES Proveedor(idProveedor)
+  FOREIGN KEY (idProveedor) REFERENCES Proveedor(idProveedor),
   FOREIGN KEY (idCategoria) REFERENCES Categoria(idCategoria)
 );
 GO
