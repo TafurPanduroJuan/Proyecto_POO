@@ -27,16 +27,11 @@ CREATE TABLE Producto (
   precio DECIMAL(10,2) NOT NULL,
   stockActual INT NOT NULL,
   idCategoria INT NOT NULL,
+  idProveedor INT NOT NULL,
+  FOREIGN KEY (idProveedor) REFERENCES Proveedor(idProveedor)
   FOREIGN KEY (idCategoria) REFERENCES Categoria(idCategoria)
 );
 GO
-CREATE TABLE DetalleSuministro(
-  idProveedor INT NOT NULL,
-  idProducto VARCHAR(20) NOT NULL,
-  PRIMARY KEY (idProveedor, idProducto),
-  FOREIGN KEY (idProveedor) REFERENCES Proveedor(idProveedor),
-  FOREIGN KEY (idProducto) REFERENCES Producto(idProducto)
-);
 GO
 CREATE TABLE Alerta (
   idAlerta INT PRIMARY KEY IDENTITY (1,1),
@@ -83,7 +78,6 @@ INSERT INTO Proveedor (idProveedor, nombreProvee, contactoProvee, emailProvee, d
 (4,'Proveedor 4', 943210987, 'proveedor4@mail.com', 'Jr. Comercio 321');
 GO
 
-GO
 INSERT INTO Producto (idProducto, nombre, descripcion, precio, stockActual, idCategoria, idProveedor) VALUES
 -- Electrónica
 ('E1', 'Smartphone', 'Teléfono inteligente de última generación', 699.99, 50, 1, 1),
