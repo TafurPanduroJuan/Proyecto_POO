@@ -112,7 +112,9 @@ INSERT INTO Usuario (idUsuario, nombre, apellidoPaterno, apellidoMaterno, email,
 (5, 'Jesus', 'Velarde', 'Ochoa', 'jesus.velarde@empresa.com', 'ClaveRobusta654', 'Usuario');
 
 
-//Triggers
+//2 Triggers TABLA (MOVIMIENTO INVENTARIO)
+
+//
 
 
 
