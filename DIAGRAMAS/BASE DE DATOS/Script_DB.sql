@@ -114,7 +114,21 @@ INSERT INTO Usuario (idUsuario, nombre, apellidoPaterno, apellidoMaterno, email,
 
 //2 Triggers TABLA (MOVIMIENTO INVENTARIO)
 
-//
+//PROCEDIMIENTO (INICIO DE SESION)
+CREATE PROCEDURE RegistrarAlerta
+    @tipoAlerta NVARCHAR(50),
+    @fechaAlerta DATETIME,
+    @estado NVARCHAR(25),
+    @idAlerta INT OUTPUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO Alerta (tipoAlerta, fechaAlerta, estado)
+    VALUES (@tipoAlerta, @fechaAlerta, @estado);
+
+    SET @idAlerta = SCOPE_IDENTITY();
+END;
 
 
 
