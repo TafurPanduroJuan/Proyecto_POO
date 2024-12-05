@@ -111,10 +111,39 @@ INSERT INTO Usuario (idUsuario, nombre, apellidoPaterno, apellidoMaterno, email,
 (4, 'Miguel', 'Tafur', 'Panduro', 'miguel.tafur@empresa.com', 'PasswordSolido321', 'Usuario'),
 (5, 'Jesus', 'Velarde', 'Ochoa', 'jesus.velarde@empresa.com', 'ClaveRobusta654', 'Usuario');
 
+--2 Triggers TABLA (MOVIMIENTO INVENTARIO)
 
-//2 Triggers TABLA (MOVIMIENTO INVENTARIO)
+  /* Trigger posible (funcional)
+CREATE OR ALTER TRIGGER tr_UpdateProducto
+ON Producto
+AFTER UPDATE
+AS
+BEGIN
+    DECLARE @idProducto VARCHAR(20), @cantidad INT, @idAlerta INT;
 
-//PROCEDIMIENTO (INICIO DE SESION)
+    SELECT @idProducto = idProducto, @cantidad = stockActual
+    FROM inserted;
+
+    INSERT INTO Alerta (tipoAlerta, fechaAlerta, estado)
+    VALUES ('Actualización de stock', GETDATE(), 'Activo');
+
+    SET @idAlerta = SCOPE_IDENTITY();
+
+    INSERT INTO MovimientoInventario (tipoMovimiento, cantidad, fechaMovimiento, idProducto, idUsuario, idAlerta)
+    VALUES 
+    (
+        'Actualización de Producto',  -- Tipo de movimiento
+        @cantidad,                    -- Cantidad actualizada
+        GETDATE(),                   -- Fecha y hora actual
+        @idProducto,                  -- Producto relacionado
+        1,                            -- idUsuario por defecto (1)
+        @idAlerta                     -- idAlerta generado
+    );
+END;
+
+*/
+
+--PROCEDIMIENTO (INICIO DE SESION)
 CREATE PROCEDURE RegistrarAlerta
     @tipoAlerta NVARCHAR(50),
     @fechaAlerta DATETIME,
@@ -128,7 +157,7 @@ BEGIN
     VALUES (@tipoAlerta, @fechaAlerta, @estado);
 
     SET @idAlerta = SCOPE_IDENTITY();
-END;
+END;----
 
 
 
