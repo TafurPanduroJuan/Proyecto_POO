@@ -112,8 +112,39 @@ INSERT INTO Usuario (idUsuario, nombre, apellidoPaterno, apellidoMaterno, email,
 (5, 'Jesus', 'Velarde', 'Ochoa', 'jesus.velarde@empresa.com', 'ClaveRobusta654', 'Usuario');
 
 --2 Triggers TABLA (MOVIMIENTO INVENTARIO)
+/*PARA INSERT
+CREATE OR ALTER TRIGGER tr_InsertProducto
+ON Producto
+AFTER INSERT
+AS
+BEGIN
+    DECLARE @idProducto VARCHAR(20), @cantidad INT, @idAlerta INT;
 
-  /* Trigger posible (funcional)
+    SELECT @idProducto = idProducto, @cantidad = stockActual
+    FROM inserted;
+
+    INSERT INTO Alerta (tipoAlerta, fechaAlerta, estado)
+    VALUES ('INSERT', GETDATE(), 'INSERTADO');
+
+    SET @idAlerta = SCOPE_IDENTITY();
+
+    INSERT INTO MovimientoInventario (tipoMovimiento, cantidad, fechaMovimiento, idProducto, idUsuario, idAlerta)
+    VALUES 
+    (
+        'UPDATE',  -- Tipo de movimiento
+        @cantidad,                    -- Cantidad actualizada
+        GETDATE(),                   -- Fecha y hora actual
+        @idProducto,                  -- Producto relacionado
+        1,                            -- idUsuario por defecto (1)
+        @idAlerta                     -- idAlerta generado
+    );
+END;
+
+*/
+
+
+
+  /* Trigger posible (funcional) UPDATE
 CREATE OR ALTER TRIGGER tr_UpdateProducto
 ON Producto
 AFTER UPDATE
@@ -125,14 +156,14 @@ BEGIN
     FROM inserted;
 
     INSERT INTO Alerta (tipoAlerta, fechaAlerta, estado)
-    VALUES ('Actualización de stock', GETDATE(), 'Activo');
+    VALUES ('UPDATE', GETDATE(), 'Activo');
 
     SET @idAlerta = SCOPE_IDENTITY();
 
     INSERT INTO MovimientoInventario (tipoMovimiento, cantidad, fechaMovimiento, idProducto, idUsuario, idAlerta)
     VALUES 
     (
-        'Actualización de Producto',  -- Tipo de movimiento
+        'UPDATE',  -- Tipo de movimiento
         @cantidad,                    -- Cantidad actualizada
         GETDATE(),                   -- Fecha y hora actual
         @idProducto,                  -- Producto relacionado
