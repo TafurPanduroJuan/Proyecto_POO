@@ -192,8 +192,8 @@ END;----
 
 /*
 Create or alter trigger Registros on Producto
---El instead of perminte interceptar operaciones 
-instead of insert, update 
+
+after insert, update 
 as 
 	
 begin 
