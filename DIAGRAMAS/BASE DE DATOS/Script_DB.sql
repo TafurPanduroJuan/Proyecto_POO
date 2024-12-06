@@ -189,6 +189,16 @@ BEGIN
 
     SET @idAlerta = SCOPE_IDENTITY();
 END;----
+--FUNCION (EN REPORTES)
+CREATE FUNCTION BajoStock()
+RETURNS TABLE
+AS
+RETURN 
+(
+    SELECT P.idProducto, P.nombre
+    FROM Producto P
+    WHERE P.stockActual < 10
+);
 
 /*
 Create or alter trigger Registros on Producto
