@@ -159,5 +159,32 @@ BEGIN
     SET @idAlerta = SCOPE_IDENTITY();
 END;----
 
+/*
+Create or alter trigger Registros on Producto
+--El instead of perminte interceptar operaciones 
+instead of insert, update 
+as 
+	
+begin 
+	
+	Declare @Operacion varchar(10);
+	Declare @Estado varchar(15)
+	IF EXISTS (SELECT * FROM INSERTED) and EXISTS (SELECT * FROM DELETED)
+    BEGIN
+        SET @Operacion = 'UPDATE';
+    END
+    ELSE IF EXISTS (SELECT * FROM INSERTED)
+    BEGIN
+        SET @Operacion = 'INSERT';
+    END;
 
+	if @Operacion = 'UPDATE' 
+		set @Estado='ACTUALIZADO'
+	IF @Operacion = 'INSERT'
+		set @Estado='INSERTADO';
+
+    
+    INSERT INTO Alerta  VALUES (@Operacion, GETDATE(),@Estado);
+	END;
+*/
 
