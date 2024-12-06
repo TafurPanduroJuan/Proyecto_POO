@@ -131,7 +131,7 @@ BEGIN
     INSERT INTO MovimientoInventario (tipoMovimiento, cantidad, fechaMovimiento, idProducto, idUsuario, idAlerta)
     VALUES 
     (
-        'UPDATE',  -- Tipo de movimiento
+        'INSERT',  -- Tipo de movimiento
         @cantidad,                    -- Cantidad actualizada
         GETDATE(),                   -- Fecha y hora actual
         @idProducto,                  -- Producto relacionado
@@ -156,7 +156,7 @@ BEGIN
     FROM inserted;
 
     INSERT INTO Alerta (tipoAlerta, fechaAlerta, estado)
-    VALUES ('UPDATE', GETDATE(), 'Activo');
+    VALUES ('UPDATE', GETDATE(), 'ACTUALIZADO');
 
     SET @idAlerta = SCOPE_IDENTITY();
 
